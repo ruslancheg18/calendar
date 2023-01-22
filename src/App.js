@@ -1,76 +1,105 @@
-import './App.css';
+// import './index.css';
 import { useCallback, useEffect, useState } from 'react';
+
+const months = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+const colors = ['red', 'orange', 'amber', 'lime', 'green', 'emerald', 'teal', 'cyan', 'sky', 'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose'];
+const currentDate = new Date();
 
 function App() {
     const dataURL = 'https://script.google.com/macros/s/AKfycbwLl3VhrIYLAeabCfZvtNW8ui0zRwUSNEO0R4Po2onp12-TsbKRII_EWKS7DRMeMzzX/exec';
-    const [items, setItems] = useState([]);
+    const [data, setData] = useState([]);
     const [filterData, setFilterData] = useState([]);
 
     const getData = useCallback(async () => {
         try {
             const response = await fetch(dataURL);
             const {items, filterData} = await response.json();
-            setItems(items);
-            setFilterData(filterData);
+            const object = items.reduce((acc, obj) => {
+                const key = new Date(obj['expiredDate']).getMonth();
+                const group = acc[key] ?? [];
+
+                return {...acc, [key]: [...group, obj]};
+            }, {});
+
+            const data = Object.keys(object).map(key => ({month: months[key], items: object[key]}));
+            const filters = filterData.map((item, index) => ({...item, color: colors[index]}))
+
+            setData(data);
+            setFilterData(filters);
         } catch (e) {
             console.log(e);
         }
-    }, [setItems, setFilterData]);
+    }, [setData, setFilterData]);
 
     useEffect(() => {
         void getData();
     }, [getData]);
+
     return (
-        <>
+        <div className="font-sans bg-zinc-900">
             {
-                filterData.length > 0 && filterData.map(({id, name}) => {
-                    const color = pickColor(id.substring(2, 6));
-                    console.log(color);
-                    return (
-                        <button style={{backgroundColor: `${color}`}} onClick={() => console.log(id)}>{name}</button>
-                    )
-                })
+                data.length > 0 && filterData.length > 0 && (
+                    <div className="grid grid-rows-12 gap-5">
+                        {
+                            data.map(({month, items}, groupIndex) => {
+                                return (
+                                    <div className={groupIndex % 2 === 0 ? "pr-5" : "pl-5"} key={month}>
+                                        <div className={`grid grid-cols-${items.length} gap-5`}>
+                                            {
+                                                items.map(({startDate, expiredDate, title, description, type}, index) => {
+                                                    const sDate = parseDate(startDate);
+                                                    const eDate = parseDate(expiredDate);
+                                                    const color = filterData?.find(element => element.name === type).color ?? 'slate';
+                                                    const itemIsExpired = currentDate > new Date(expiredDate);
+
+                                                    return (
+                                                        <div className={`${itemIsExpired ? "bg-slate-400 opacity-25" : "bg-violet-50"} p-3 pb-32 relative overflow-hidden min-h-[16rem]`} key={`${type}_${index}`}>
+                                                            <div className={`absolute rotate-45 -top-7 -right-7 w-14 h-14 bg-${color}-500`} />
+                                                            <p className="text-3xl font-medium tracking-tighter">{title}</p>
+                                                            {description && <p className="text-lg">{description}</p>}
+                                                            {
+                                                                sDate && <Day isLeft={true}>{sDate}</Day>
+                                                            }
+                                                            <Day>{eDate}</Day>
+                                                        </div>
+                                                    );
+                                                })
+                                            }
+                                        </div>
+                                    </div>
+                                );
+                            })
+                        }
+                    </div>
+                )
             }
-            {
-                items.length > 0 && items.map(({startDate, expiredDate, title, description, type}, index) => {
-                    return (
-                        <div key={`${type}_${index}`}>
-                            <i>{type}</i>
-                            <div>
-                                {
-                                    startDate && <i>{startDate}</i>
-                                }
-                                <i>{expiredDate}</i>
-                            </div>
-                            <p>{description}</p>
-                        </div>
-                    );
-                })
-            }
-        </>
+        </div>
     );
 }
 
-function pickColor(input_str) {
+const Day = ({ children, isLeft = false}) => {
+    return (
+        <div className={`absolute -bottom-2 ${isLeft ? "-left-0.5" : "-right-0.5"}`}>
+            <div className="text-8xl text-zinc-900 font-black tracking-tighter">
+                {children}
+            </div>
+        </div>
+    )
+}
 
-    //TODO: adjust base colour values below based on theme
-    var baseRed = 128;
-    var baseGreen = 128;
-    var baseBlue = 128;
+function parseDate(dateString) {
+    if (!dateString) {
+        return null;
+    }
 
-    //lazy seeded random hack to get values from 0 - 256
-    //for seed just take bitwise XOR of first two chars
-    var seed = input_str.charCodeAt(0) ^ input_str.charCodeAt(1);
-    var rand_1 = Math.abs((Math.sin(seed++) * 10000)) % 256;
-    var rand_2 = Math.abs((Math.sin(seed++) * 10000)) % 256;
-    var rand_3 = Math.abs((Math.sin(seed++) * 10000)) % 256;
+    const date = new Date(dateString);
+    let day = date.getDate();
+    let month = date.getMonth() + 1;
 
-    //build colour
-    var red = Math.round((rand_1 + baseRed) / 2);
-    var green = Math.round((rand_2 + baseGreen) / 2);
-    var blue = Math.round((rand_3 + baseBlue) / 2);
+    day = day < 10 ? `0${day}` : day;
+    month = month < 10 ? `0${month}` : month;
 
-    return `rgba(${red}, ${green}, ${blue}, .8)` ;
+    return `${day}.${month}`
 }
 
 export default App;
