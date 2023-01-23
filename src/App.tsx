@@ -78,8 +78,10 @@ function App() {
                                                 />
                                                 <p className="text-3xl font-medium tracking-tighter">{title}</p>
                                                 {description && <p className="text-lg">{description}</p>}
-                                                {sDate && <Day isLeft={true}>{sDate}</Day>}
-                                                <Day>{eDate}</Day>
+                                                <div className="absolute -bottom-2 -right-0.5 text-right">
+                                                    {sDate && <Day isSmall={true}>{sDate}</Day>}
+                                                    <Day isSmall={!!sDate}>{eDate}</Day>
+                                                </div>
                                             </div>
                                         );
                                     })}
