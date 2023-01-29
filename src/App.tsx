@@ -70,7 +70,7 @@ function App() {
                             return (
                                 <div className="pb-20" key={`${month}_${groupIndex}`}>
                                     <h2 className="text-4xl font-medium pb-6">{month}</h2>
-                                    <div className="grid sm:grid-cols-3 sm:grid-cols-4 gap-4">
+                                    <div className="grid sm:grid-cols-3 md:grid-cols-4 gap-2 sm:gap-4">
                                         {items.map((item: EventModel) => {
                                             const filterItem = filterData.find(
                                                 (element: EventTypeWithColor) => element.name === item.type,
