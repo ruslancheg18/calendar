@@ -11,8 +11,6 @@
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-scripts": "5.0.1",
-    "richtypo": "^4.1.15",
-    "richtypo-rules-ru": "^4.0.17",
     "typescript": "^4.9.4",
     "web-vitals": "^3.0.4"
   },

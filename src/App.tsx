@@ -1,8 +1,5 @@
 import './index.css';
 import { useCallback, useEffect, useState } from 'react';
-import richtypo from 'richtypo';
-// @ts-ignore
-import rules from 'richtypo-rules-ru';
 
 import Card from 'components/Card';
 import { COLORS, MONTHS } from 'data';
@@ -61,7 +58,7 @@ function App() {
                 <h1
                     className="text-3xl sm:text-6xl font-black pb-20 mb-10"
                     dangerouslySetInnerHTML={{
-                        __html: richtypo(rules, 'Календарь мероприятий КИР "Медвежий двор" на 2023 год'),
+                        __html: 'Календарь мероприятий <abbr>КИР</abbr> «Медвежий двор» на&nbsp;2023&nbsp;год',
                     }}
                 />
                 {data.length > 0 && filterData.length > 0 && (

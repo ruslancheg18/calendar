@@ -1,7 +1,4 @@
 import { FC } from 'react';
-import richtypo from 'richtypo';
-// @ts-ignore
-import rules from 'richtypo-rules-ru';
 
 import { EventModel } from 'models/eventModel';
 import { getDateString } from 'utils';
@@ -20,7 +17,7 @@ const Card: FC<EventModel & { itemIsExpired: boolean; color: string }> = props =
                 <div className="grow">
                     <h3
                         className="text-lg md:text-[22px] font-medium tracking-tighter"
-                        dangerouslySetInnerHTML={{ __html: richtypo(rules, title) || 'Событие ещё не&nbsp;назначено' }}
+                        dangerouslySetInnerHTML={{ __html: title || 'Событие ещё не&nbsp;назначено' }}
                     />
                     {description && <p className="sm:pt-2 text-base md:text-sm">{description}</p>}
                 </div>
