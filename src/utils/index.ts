@@ -1,14 +1,27 @@
-export function parseDate(dateString: string): string | null {
-    if (!dateString) {
-        return null;
+export function getDateString(startDate: string | null, expiredDate: string): string {
+    const sDate = startDate ? parseDate(startDate) : null;
+    const eDate = parseDate(expiredDate);
+
+    if (!sDate) {
+        return eDate.localeString;
     }
 
-    const date = new Date(dateString);
-    let day: string | number = date.getDate();
-    let month: string | number = date.getMonth() + 1;
+    if (sDate.month !== eDate.month) {
+        return `${sDate.localeString} - ${eDate.localeString}`;
+    }
 
-    day = day < 10 ? `0${day}` : day;
-    month = month < 10 ? `0${month}` : month;
+    return `${sDate.day} - ${eDate.localeString}`;
+}
 
-    return `${day}.${month}`;
+function parseDate(dataString: string): { localeString: string; month: number; day: number } {
+    const date = new Date(dataString);
+
+    return {
+        day: date.getDate(),
+        month: date.getMonth(),
+        localeString: date.toLocaleDateString('ru-RU', {
+            month: 'long',
+            day: 'numeric',
+        }),
+    };
 }

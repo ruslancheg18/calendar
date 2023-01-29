@@ -1,4 +1,4 @@
-export type Index = {
+export type EventModel = {
     startDate: string;
     expiredDate: string;
     title: string;
@@ -6,7 +6,7 @@ export type Index = {
     type: string;
 };
 
-export type EventsGroupByMonth = Record<number, Array<Index>>;
+export type EventsGroupByMonth = Record<number, Array<EventModel>>;
 
 export type EventType = {
     type: string;
