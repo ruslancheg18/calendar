@@ -88,3 +88,11 @@ body {
     font-size: 14px;
     line-height: 1.5714
 }
+
+html, body {
+    height: 100%;
+}
+
+[hidden] {
+    display: none !important;
+}

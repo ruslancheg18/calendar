@@ -31,3 +31,6 @@ export const COLORS = [
     'pink',
     'rose',
 ];
+
+export const ALL_EVENTS_FILTER = { name: 'Все события', isActive: true, id: 'all', color: '' };
+export const EMPTY_EVENT = { name: 'Не запланировано', isActive: false, id: 'empty', color: 'slate' };

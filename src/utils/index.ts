@@ -1,3 +1,6 @@
+import { ALL_EVENTS_FILTER, EMPTY_EVENT } from 'data';
+import { EventGroups, EventType } from 'models/eventModel';
+
 export function getDateString(startDate: string | null, expiredDate: string): string {
     const sDate = startDate ? parseDate(startDate) : null;
     const eDate = parseDate(expiredDate);
@@ -24,4 +27,21 @@ function parseDate(dataString: string): { localeString: string; month: number; d
             day: 'numeric',
         }),
     };
+}
+
+export function setVisibilityForEvents(data: EventGroups, activeFilterName: EventType['name']): EventGroups {
+    return data.map(({ month, items }) => {
+        return {
+            month,
+            items: items.map(item => {
+                return {
+                    ...item,
+                    isShown:
+                        activeFilterName === ALL_EVENTS_FILTER.name ||
+                        (!item.itemIsExpired && item.type === activeFilterName) ||
+                        (item.type === '' && activeFilterName === EMPTY_EVENT.name),
+                };
+            }),
+        };
+    });
 }

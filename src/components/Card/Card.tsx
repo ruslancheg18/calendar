@@ -1,10 +1,10 @@
 import { FC } from 'react';
 
-import { EventModel } from 'models/eventModel';
+import { EventModelExtended } from 'models/eventModel';
 import { getDateString } from 'utils';
 
-const Card: FC<EventModel & { itemIsExpired: boolean; color: string }> = props => {
-    const { startDate, expiredDate, title, description, itemIsExpired, color } = props;
+const Card: FC<EventModelExtended> = props => {
+    const { startDate, expiredDate, title, description, itemIsExpired, color, isShown } = props;
     const date = getDateString(startDate, expiredDate);
 
     return (
@@ -12,6 +12,7 @@ const Card: FC<EventModel & { itemIsExpired: boolean; color: string }> = props =
             className={`${
                 itemIsExpired ? 'opacity-25' : ''
             } bg-${color}-200 rounded-[8px] sm:rounded-2xl p-4 sm:min-h-[16rem]`}
+            hidden={!isShown}
         >
             <div className="flex flex-col h-full">
                 <div className="grow">
