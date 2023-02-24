@@ -1,5 +1,5 @@
-import { ALL_EVENTS_FILTER, EMPTY_EVENT } from 'data';
-import { EventGroups, EventType } from 'models/eventModel';
+import { ALL_EVENTS_FILTER, COLORS, EMPTY_EVENT, MONTHS } from 'data';
+import { EventGroups, EventModel, EventsGroupByMonthNumber, EventType, EventTypeExtended } from 'models/eventModel';
 
 export function getDateString(startDate: string | null, expiredDate: string): string {
     const sDate = startDate ? parseDate(startDate) : null;
@@ -44,4 +44,48 @@ export function setVisibilityForEvents(data: EventGroups, activeFilterName: Even
             }),
         };
     });
+}
+
+export function extendEventTypes(data: EventType[]) {
+    return data.map(
+        (item: EventType, index: number): EventTypeExtended => ({
+            ...item,
+            isActive: false,
+            color: COLORS[index],
+        }),
+    );
+}
+
+export function buildEventsData(items: EventModel[], filters: EventTypeExtended[]): EventGroups {
+    const today = new Date();
+    today.setHours(0, 0, 0);
+
+    const itemsGroupByIndex = items.reduce(
+        (acc: EventsGroupByMonthNumber, obj: EventModel): EventsGroupByMonthNumber => {
+            const key = new Date(obj.expiredDate).getMonth();
+            const group = acc[key] ?? [];
+
+            return { ...acc, [key]: [...group, obj] };
+        },
+        {} as EventsGroupByMonthNumber,
+    );
+
+    return Object.keys(itemsGroupByIndex)
+        .filter((key: any) => key >= today.getMonth())
+        .map((key: any) => ({
+            month: MONTHS[key],
+            items: itemsGroupByIndex[key].map(item => {
+                const itemIsExpired = today > new Date(item.expiredDate);
+                const color = getColorForEvent(filters, item.type);
+                const isShown = true;
+
+                return { ...item, itemIsExpired, color, isShown };
+            }),
+        }));
+}
+
+export function getColorForEvent(filters: EventTypeExtended[], eventType: EventModel['type']) {
+    const filterItem = filters.find((element: EventTypeExtended) => element.name === eventType);
+
+    return filterItem?.color || EMPTY_EVENT.color;
 }

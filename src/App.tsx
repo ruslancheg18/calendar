@@ -3,52 +3,26 @@ import { useCallback, useEffect, useState } from 'react';
 
 import EventsGroup from 'components/EventsGroup';
 import Filter from 'components/Filter';
-import { ALL_EVENTS_FILTER, COLORS, EMPTY_EVENT, MONTHS } from 'data';
-import { EventModel, EventType, EventsGroupByMonthNumber, EventTypeWithColor, EventGroups } from 'models/eventModel';
-import { setVisibilityForEvents } from 'utils';
+import Modal from 'components/Modal';
+import { ALL_EVENTS_FILTER, EMPTY_EVENT } from 'data';
+import { EventModel, EventType, EventTypeExtended, EventGroups, EventModelExtended } from 'models/eventModel';
+import { buildEventsData, extendEventTypes, setVisibilityForEvents } from 'utils';
 
 const dataURL =
     'https://script.google.com/macros/s/AKfycbytBqW5CwmuDEoeHR9Rm86eFd8AQBnWRxzfRhsL0MVyDycb5_uXV8-daxsT8QoNkzgx/exec';
-const today = new Date();
-today.setHours(0, 0, 0);
 
 function App() {
     const [data, setData] = useState<EventGroups>([]);
-    const [filterData, setFilterData] = useState<Array<EventTypeWithColor>>([]);
+    const [filterData, setFilterData] = useState<Array<EventTypeExtended>>([]);
+    const [modalIsHidden, setModalIsHidden] = useState(true);
+    const [chosenEvent, setChosenEvent] = useState<EventModelExtended>({} as EventModelExtended);
 
     const getData = useCallback(async () => {
         try {
             const response = await fetch(dataURL);
-            const { items, filterData }: { items: Array<EventModel>; filterData: Array<EventType> } =
-                await response.json();
-            const object = items.reduce((acc: EventsGroupByMonthNumber, obj: EventModel): EventsGroupByMonthNumber => {
-                const key = new Date(obj.expiredDate).getMonth();
-                const group = acc[key] ?? [];
-
-                return { ...acc, [key]: [...group, obj] };
-            }, {} as EventsGroupByMonthNumber);
-
-            const filters = filterData.map(
-                (item: EventType, index: number): EventTypeWithColor => ({
-                    ...item,
-                    isActive: false,
-                    color: COLORS[index],
-                }),
-            );
-
-            const data: EventGroups = Object.keys(object)
-                .filter((key: any) => key >= today.getMonth())
-                .map((key: any) => ({
-                    month: MONTHS[key],
-                    items: object[key].map(item => {
-                        const itemIsExpired = today > new Date(item.expiredDate);
-                        const filterItem = filters.find((element: EventTypeWithColor) => element.name === item.type);
-                        const color = filterItem?.color || EMPTY_EVENT.color;
-                        const isShown = true;
-
-                        return { ...item, itemIsExpired, color, isShown };
-                    }),
-                }));
+            const { items, filterData }: { items: EventModel[]; filterData: EventType[] } = await response.json();
+            const filters = extendEventTypes(filterData);
+            const data = buildEventsData(items, filters);
 
             setData(data);
             setFilterData([ALL_EVENTS_FILTER, ...filters, EMPTY_EVENT]);
@@ -59,7 +33,9 @@ function App() {
 
     useEffect(() => {
         void getData();
-    }, [getData]);
+
+        document.body.classList.toggle('overflow-hidden', !modalIsHidden);
+    }, [getData, modalIsHidden]);
 
     if (data.length === 0) {
         return null;
@@ -86,9 +62,22 @@ function App() {
                     />
                     <div className="grid grid-rows-12 gap-5">
                         {data.map(item => (
-                            <EventsGroup key={item.month} {...item} />
+                            <EventsGroup
+                                key={item.month}
+                                items={item.items}
+                                month={item.month}
+                                onClick={clickedItem => {
+                                    setModalIsHidden(isHidden => !isHidden);
+                                    setChosenEvent(clickedItem);
+                                }}
+                            />
                         ))}
                     </div>
+                    <Modal
+                        data={chosenEvent}
+                        isHidden={modalIsHidden}
+                        onHide={() => setModalIsHidden(isHidden => !isHidden)}
+                    />
                 </>
             )}
         </div>

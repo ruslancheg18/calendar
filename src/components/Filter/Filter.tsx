@@ -1,23 +1,23 @@
 import { FC } from 'react';
 
-import { EventTypeWithColor } from 'models/eventModel';
+import { EventTypeExtended } from 'models/eventModel';
 
 type Props = {
-    filterData: Array<EventTypeWithColor>;
-    onClick: (type: EventTypeWithColor['id']) => void;
+    filterData: Array<EventTypeExtended>;
+    onClick: (type: EventTypeExtended['id']) => void;
 };
 
 const Filter: FC<Props> = ({ filterData, onClick }) => {
     return (
         <div className="flex flex-wrap gap-2 pb-[80px]">
-            {filterData.map((item: EventTypeWithColor) => {
+            {filterData.map((item: EventTypeExtended) => {
                 return <Button key={item.id} {...item} onClick={() => onClick(item.name)} />;
             })}
         </div>
     );
 };
 
-type ButtonProps = EventTypeWithColor & { isActive: boolean; onClick: () => void };
+type ButtonProps = EventTypeExtended & { isActive: boolean; onClick: () => void };
 
 const Button: FC<ButtonProps> = ({ name, isActive, onClick }) => {
     return (
