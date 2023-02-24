@@ -4,7 +4,7 @@ import { EventModelExtended } from 'models/eventModel';
 import { getDateString } from 'utils';
 
 const Card: FC<EventModelExtended> = props => {
-    const { startDate, expiredDate, title, description, itemIsExpired, color, isShown } = props;
+    const { startDate, expiredDate, title, location, itemIsExpired, color, isShown } = props;
     const date = getDateString(startDate, expiredDate);
 
     return (
@@ -20,7 +20,7 @@ const Card: FC<EventModelExtended> = props => {
                         className="text-lg md:text-[22px] font-medium tracking-tighter"
                         dangerouslySetInnerHTML={{ __html: title || 'Событие ещё не&nbsp;назначено' }}
                     />
-                    {description && <p className="sm:pt-2 text-base md:text-sm">{description}</p>}
+                    {location && <p className="sm:pt-2 text-base md:text-sm">{location}</p>}
                 </div>
                 <p className="font-medium text-base md:text-xl pt-5 md:pt-0">{date}</p>
             </div>
