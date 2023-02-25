@@ -8,8 +8,7 @@ import { ALL_EVENTS_FILTER, EMPTY_EVENT } from 'data';
 import { EventModel, EventType, EventTypeExtended, EventGroups, EventModelExtended } from 'models/eventModel';
 import { buildEventsData, extendEventTypes, setVisibilityForEvents } from 'utils';
 
-const dataURL =
-    'https://script.google.com/macros/s/AKfycbytBqW5CwmuDEoeHR9Rm86eFd8AQBnWRxzfRhsL0MVyDycb5_uXV8-daxsT8QoNkzgx/exec';
+const dataURL = `https://script.google.com/macros/s/${process.env.REACT_APP_EXCEL_APP_KEY}/exec`;
 
 function App() {
     const [data, setData] = useState<EventGroups>([]);
