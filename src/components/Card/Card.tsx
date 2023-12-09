@@ -1,7 +1,6 @@
 import classNames from 'classnames/bind';
 import { FC, useMemo } from 'react';
 
-// @ts-ignore
 import styles from './Card.module.css';
 
 import { EventModelExtended } from 'models/eventModel';

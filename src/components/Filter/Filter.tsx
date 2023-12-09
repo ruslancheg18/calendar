@@ -1,6 +1,5 @@
 import { FC } from 'react';
 
-// @ts-ignore
 import styles from './Filter.module.css';
 
 import { EventTypeExtended } from 'models/eventModel';

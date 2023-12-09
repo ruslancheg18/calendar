@@ -1,7 +1,6 @@
 import './index.css';
 import { useCallback, useEffect, useState } from 'react';
 
-// @ts-ignore
 import styles from 'App.module.css';
 import EventsGroup from 'components/EventsGroup';
 import Filter from 'components/Filter';

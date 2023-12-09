@@ -1,6 +1,5 @@
 import { FC } from 'react';
 
-// @ts-ignore
 import styles from './EventsGroup.module.css';
 
 import Card from 'components/Card';
