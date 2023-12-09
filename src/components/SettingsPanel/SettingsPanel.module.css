@@ -1,0 +1,72 @@
+.SettingsPanel {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    gap: calc(var(--module) * 3);
+    margin: 0 calc(var(--app-inner-x-offset) * -1) calc(var(--module)*10);
+    padding: var(--module) var(--app-inner-x-offset) 0;
+    overflow-x: scroll;
+}
+
+.SettingsPanel:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    backdrop-filter: blur(10px);
+}
+
+@media screen and (min-width: 768px) {
+    .SettingsPanel {
+        overflow-x: visible;
+    }
+}
+
+.Group {
+    border: 0;
+    padding: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.Label {
+    display: block;
+    margin: 0 0 calc(var(--module) / 2);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.Select {
+    box-shadow: 0 0 0 2px var(--primary-text-color);
+    border-radius: calc(var(--module) / 2);
+    padding: var(--module) calc(var(--module)  * 2) var(--module)  var(--module);
+    font-size: 18px;
+    border: 0;
+    background: var(--body-bg);
+    color: var(--primary-text-color);
+}
+
+.CheckboxToggle {
+    position: relative;
+    width: calc(var(--module) * 8);
+    height: calc(var(--module) * 5);
+    border-radius: calc(var(--module) * 2.5);
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    box-shadow: inset 0 0 0 2px var(--primary-text-color);
+    background-image:
+            radial-gradient(circle at center, var(--body-bg) 20%, var(--primary-text-color) 22%, var(--primary-text-color) 24%, transparent 26%),
+            linear-gradient(to right, var(--primary-text-color) 50%, var(--body-bg) 50%, var(--body-bg) 50%);
+    background-size: 200% 100%, 200% 100%;
+    background-position: 68.75% 0, 100% 0;
+    transition: background-position .2s ease;
+    cursor: pointer;
+}
+
+.CheckboxToggle:checked {
+    background-position: 31.25% 0, 0 0;
+}

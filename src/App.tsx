@@ -3,34 +3,45 @@ import { useCallback, useEffect, useState } from 'react';
 
 import styles from 'App.module.css';
 import EventsGroup from 'components/EventsGroup';
-import Filter from 'components/Filter';
+import SettingsPanel from 'components/SettingsPanel';
 import { ALL_EVENTS_FILTER, EMPTY_EVENT } from 'data';
 import { EventModel, EventType, EventTypeExtended, EventGroups } from 'models/eventModel';
 import { buildEventsData, extendEventTypes, setVisibilityForEvents } from 'utils';
+import { useShownFinishedEvents } from 'utils/useShownFinishedEvents';
 
 const dataURL = `https://script.google.com/macros/s/${process.env.REACT_APP_EXCEL_APP_KEY}/exec`;
 
 function App() {
     const [data, setData] = useState<EventGroups>([]);
     const [filterData, setFilterData] = useState<Array<EventTypeExtended>>([]);
+    const [activeEventType, setActiveEventType] = useState<EventTypeExtended['id']>('');
+    const { isShownFinishedEvents, setIsShownFinishedEvents } = useShownFinishedEvents();
 
     const getData = useCallback(async () => {
         try {
             const response = await fetch(dataURL);
             const { items, filterData }: { items: EventModel[]; filterData: EventType[] } = await response.json();
             const filters = extendEventTypes(filterData);
-            const data = buildEventsData(items, filters);
+            const data = buildEventsData(items, filters, ALL_EVENTS_FILTER.id, isShownFinishedEvents);
 
             setData(data);
             setFilterData([ALL_EVENTS_FILTER, ...filters, EMPTY_EVENT]);
+            setActiveEventType(ALL_EVENTS_FILTER.id);
         } catch (e) {
             console.log(e);
         }
-    }, [setData, setFilterData]);
+    }, [setData, setFilterData, isShownFinishedEvents]);
 
     useEffect(() => {
-        void getData();
-    }, [getData]);
+        if (data.length === 0) {
+            void getData();
+        }
+    }, [data, getData]);
+
+    useEffect(() => {
+        console.log(isShownFinishedEvents);
+        setData(value => setVisibilityForEvents(value, activeEventType, isShownFinishedEvents));
+    }, [isShownFinishedEvents, activeEventType]);
 
     if (data.length === 0) {
         return null;
@@ -46,14 +57,12 @@ function App() {
             />
             {data.length > 0 && filterData.length > 0 && (
                 <>
-                    <Filter
+                    <SettingsPanel
+                        activeEventType={activeEventType}
                         filterData={filterData}
-                        onSelect={name => {
-                            setFilterData(prevData => {
-                                return prevData.map(item => ({ ...item, isActive: item.name === name }));
-                            });
-                            setData(value => setVisibilityForEvents(value, name));
-                        }}
+                        isShownFinishedEvents={isShownFinishedEvents}
+                        onSelectTypeOfEvent={setActiveEventType}
+                        onChange={setIsShownFinishedEvents}
                     />
                     <>
                         {data.map(item => (

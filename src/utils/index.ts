@@ -36,24 +36,35 @@ function parseDate(dataString: string): { localeString: string; month: number; d
     };
 }
 
-function toggleIsShownProp(item: EventModelExtended, activeFilterName: EventType['name']): EventModelExtended {
-    const { type } = item;
-    const allIsShown = activeFilterName === ALL_EVENTS_FILTER.id;
-    const isEmpty = type === '' && activeFilterName === EMPTY_EVENT.id;
-    const doesTypeMatch = type === activeFilterName;
-    const isShown = allIsShown || doesTypeMatch || isEmpty;
+function getIsShown(
+    type: EventModelExtended['type'],
+    isExpired: EventModelExtended['isExpired'],
+    activeFilterId: EventType['id'],
+    isShownFinishedEvents: boolean,
+): EventModelExtended['isShown'] {
+    const allIsShown = activeFilterId === ALL_EVENTS_FILTER.id;
+    const isEmpty = type === '' && activeFilterId === EMPTY_EVENT.id;
+    const doesMatchTypes = allIsShown || type === activeFilterId || isEmpty;
 
-    return {
-        ...item,
-        isShown,
-    };
+    return isExpired && !isShownFinishedEvents ? false : doesMatchTypes;
 }
 
-export function setVisibilityForEvents(data: EventGroups, activeFilterName: EventType['id']): EventGroups {
+export function setVisibilityForEvents(
+    data: EventGroups,
+    activeFilterId: EventType['id'],
+    isShownFinishedEvents: boolean,
+): EventGroups {
     return data.map(({ month, items }) => {
         return {
             month,
-            items: items.map(item => toggleIsShownProp(item, activeFilterName)),
+            items: items.map(item => {
+                const { type, isExpired } = item;
+
+                return {
+                    ...item,
+                    isShown: getIsShown(type, isExpired, activeFilterId, isShownFinishedEvents),
+                };
+            }),
         };
     });
 }
@@ -68,7 +79,12 @@ export function extendEventTypes(data: EventType[]) {
     );
 }
 
-export function buildEventsData(items: EventModel[], filters: EventTypeExtended[]): EventGroups {
+export function buildEventsData(
+    items: EventModel[],
+    filters: EventTypeExtended[],
+    activeFilterId: EventType['id'],
+    isShownFinishedEvents: boolean,
+): EventGroups {
     const today = new Date();
     today.setHours(0, 0, 0);
 
@@ -87,7 +103,7 @@ export function buildEventsData(items: EventModel[], filters: EventTypeExtended[
         items: itemsGroupByIndex[key].map(item => {
             const isExpired = today > new Date(item.expiredDate);
             const color = getColorForEvent(filters, item.type);
-            const isShown = true;
+            const isShown = getIsShown(item.type, isExpired, activeFilterId, isShownFinishedEvents);
 
             return { ...item, isExpired, color, isShown };
         }),
