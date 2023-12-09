@@ -1,0 +1,27 @@
+.App {
+    max-width: calc(1080px + (var(--module) * 2));
+    padding: calc(var(--module) * 2) var(--app-inner-x-offset);
+    margin: 0 auto;
+}
+
+.Title {
+    padding-bottom: calc(var(--module) * 4);
+    font-size: 30px;
+    line-height: 36px;
+    margin: 0;
+    font-weight: 700;
+}
+
+@media screen and (min-width: 768px) {
+    .App {
+        padding-top: calc(var(--module) * 11);
+    }
+}
+
+@media screen and (min-width: 992px) {
+    .Title {
+        padding-bottom: calc(var(--module) * 6);
+        font-size: 60px;
+        line-height: 1;
+    }
+}

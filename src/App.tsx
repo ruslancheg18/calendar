@@ -1,11 +1,12 @@
 import './index.css';
 import { useCallback, useEffect, useState } from 'react';
 
+// @ts-ignore
+import styles from 'App.module.css';
 import EventsGroup from 'components/EventsGroup';
 import Filter from 'components/Filter';
-import Modal from 'components/Modal';
 import { ALL_EVENTS_FILTER, EMPTY_EVENT } from 'data';
-import { EventModel, EventType, EventTypeExtended, EventGroups, EventModelExtended } from 'models/eventModel';
+import { EventModel, EventType, EventTypeExtended, EventGroups } from 'models/eventModel';
 import { buildEventsData, extendEventTypes, setVisibilityForEvents } from 'utils';
 
 const dataURL = `https://script.google.com/macros/s/${process.env.REACT_APP_EXCEL_APP_KEY}/exec`;
@@ -13,8 +14,6 @@ const dataURL = `https://script.google.com/macros/s/${process.env.REACT_APP_EXCE
 function App() {
     const [data, setData] = useState<EventGroups>([]);
     const [filterData, setFilterData] = useState<Array<EventTypeExtended>>([]);
-    const [modalIsHidden, setModalIsHidden] = useState(true);
-    const [chosenEvent, setChosenEvent] = useState<EventModelExtended>({} as EventModelExtended);
 
     const getData = useCallback(async () => {
         try {
@@ -32,18 +31,16 @@ function App() {
 
     useEffect(() => {
         void getData();
-
-        document.body.classList.toggle('overflow-hidden', !modalIsHidden);
-    }, [getData, modalIsHidden]);
+    }, [getData]);
 
     if (data.length === 0) {
         return null;
     }
 
     return (
-        <div className="container mx-auto max-w-6xl">
+        <div className={styles.App}>
             <h1
-                className="text-3xl sm:text-6xl font-black pb-[32px] sm:pb-[48px]"
+                className={styles.Title}
                 dangerouslySetInnerHTML={{
                     __html: 'Календарь мероприятий <abbr>КИР</abbr> «Медвежий двор» на&nbsp;2023&nbsp;год',
                 }}
@@ -52,31 +49,18 @@ function App() {
                 <>
                     <Filter
                         filterData={filterData}
-                        onClick={name => {
+                        onSelect={name => {
                             setFilterData(prevData => {
                                 return prevData.map(item => ({ ...item, isActive: item.name === name }));
                             });
                             setData(value => setVisibilityForEvents(value, name));
                         }}
                     />
-                    <div className="grid grid-rows-12 gap-5">
+                    <>
                         {data.map(item => (
-                            <EventsGroup
-                                key={item.month}
-                                items={item.items}
-                                month={item.month}
-                                onClick={clickedItem => {
-                                    setModalIsHidden(isHidden => !isHidden);
-                                    setChosenEvent(clickedItem);
-                                }}
-                            />
+                            <EventsGroup key={item.month} items={item.items} month={item.month} />
                         ))}
-                    </div>
-                    <Modal
-                        data={chosenEvent}
-                        isHidden={modalIsHidden}
-                        onHide={() => setModalIsHidden(isHidden => !isHidden)}
-                    />
+                    </>
                 </>
             )}
         </div>

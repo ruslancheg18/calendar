@@ -1,0 +1,62 @@
+.Card {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--module);
+    text-align: left;
+    min-height: calc(var(--module) * 29);
+    padding: var(--card-inner-offset);
+    transition: transform .2s ease-in-out, box-shadow .2s ease-in-out;
+    position: relative;
+    background: currentColor;
+}
+
+@media (prefers-color-scheme: dark) { 
+    .Card {
+        background: linear-gradient(135deg, #27272a 88%, currentColor 88%, currentColor 100%);
+    }
+}
+
+.Card > * {
+    color: var(--primary-text-color);
+}
+
+.Card:has(button:hover)  {
+    transform: translate3d(0, -3%, 0);
+}
+
+.Card:has(button:focus-within)  {
+    box-shadow: 0 0 0 4px currentColor, inset 0 0 0 4px #fff;
+}
+
+.IsExpired {
+    opacity: .25;
+}
+
+.Title {
+    font-size: 22px;
+    line-height: 25px;
+    font-weight: 500;
+    letter-spacing: -.05em;
+    margin: 0;
+    flex-grow: 1;
+}
+
+.Date {
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 18px;
+    margin: var(--module) 0 0;
+}
+
+.Text {
+    font-size: 14px;
+    line-height: 16px;
+    margin: 0;
+    padding: calc(var(--module) * 2) 0 0;
+}
+
+@media screen and (min-width: 768px) {
+    .Card {
+        border-radius: calc(var(--module) * 2);
+    }
+}

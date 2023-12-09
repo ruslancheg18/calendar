@@ -1,98 +1,59 @@
+/* roboto-regular - cyrillic_cyrillic-ext_latin */
 @font-face {
-    font-family: Lab Grotesque;
-    font-style: normal;
-    font-weight: 100;
-    src: url(https://s.kontur.ru/common-v2/fonts/LabGrotesque/LabGrotesque-Thin.woff2) format("woff2"),url(https://s.kontur.ru/common-v2/fonts/LabGrotesque/LabGrotesque-Thin.woff) format("woff")
-}
-
-@font-face {
-    font-family: Lab Grotesque;
-    font-style: normal;
-    font-weight: 300;
-    src: url(https://s.kontur.ru/common-v2/fonts/LabGrotesque/LabGrotesque-Light.woff2) format("woff2"),url(https://s.kontur.ru/common-v2/fonts/LabGrotesque/LabGrotesque-Light.woff) format("woff")
-}
-
-@font-face {
-    font-family: Lab Grotesque;
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Roboto';
     font-style: normal;
     font-weight: 400;
-    src: url(https://s.kontur.ru/common-v2/fonts/LabGrotesque/LabGrotesque-Regular.woff2) format("woff2"),url(https://s.kontur.ru/common-v2/fonts/LabGrotesque/LabGrotesque-Regular.woff) format("woff")
+    src: url('./fonts/roboto-v30-cyrillic_cyrillic-ext_latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
-
+/* roboto-500 - cyrillic_cyrillic-ext_latin */
 @font-face {
-    font-family: Lab Grotesque;
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Roboto';
     font-style: normal;
     font-weight: 500;
-    src: url(https://s.kontur.ru/common-v2/fonts/LabGrotesque/LabGrotesque-Medium.woff2) format("woff2"),url(https://s.kontur.ru/common-v2/fonts/LabGrotesque/LabGrotesque-Medium.woff) format("woff")
+    src: url('./fonts/roboto-v30-cyrillic_cyrillic-ext_latin-500.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
-
+/* roboto-700 - cyrillic_cyrillic-ext_latin */
 @font-face {
-    font-family: Lab Grotesque;
-    font-style: normal;
-    font-weight: 600;
-    src: url(https://s.kontur.ru/common-v2/fonts/LabGrotesque/LabGrotesque-Medium.woff2) format("woff2"),url(https://s.kontur.ru/common-v2/fonts/LabGrotesque/LabGrotesque-Medium.woff) format("woff")
-}
-
-@font-face {
-    font-family: Lab Grotesque;
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Roboto';
     font-style: normal;
     font-weight: 700;
-    src: url(https://s.kontur.ru/common-v2/fonts/LabGrotesque/LabGrotesque-Bold.woff2) format("woff2"),url(https://s.kontur.ru/common-v2/fonts/LabGrotesque/LabGrotesque-Bold.woff) format("woff")
-}
-
-@font-face {
-    font-family: Lab Grotesque;
-    font-style: normal;
-    font-weight: 900;
-    src: url(https://s.kontur.ru/common-v2/fonts/LabGrotesque/LabGrotesque-Black.woff2) format("woff2"),url(https://s.kontur.ru/common-v2/fonts/LabGrotesque/LabGrotesque-Black.woff) format("woff")
-}
-
-@font-face {
-    font-family: Lab Grotesque;
-    font-style: italic;
-    font-weight: 100;
-    src: url(https://s.kontur.ru/common-v2/fonts/LabGrotesque/LabGrotesque-ThinItalic.woff2) format("woff2"),url(https://s.kontur.ru/common-v2/fonts/LabGrotesque/LabGrotesque-ThinItalic.woff) format("woff")
-}
-
-@font-face {
-    font-family: Lab Grotesque;
-    font-style: italic;
-    font-weight: 300;
-    src: url(https://s.kontur.ru/common-v2/fonts/LabGrotesque/LabGrotesque-LightItalic.woff2) format("woff2"),url(https://s.kontur.ru/common-v2/fonts/LabGrotesque/LabGrotesque-LightItalic.woff) format("woff")
-}
-
-@font-face {
-    font-family: Lab Grotesque;
-    font-style: italic;
-    font-weight: 400;
-    src: url(https://s.kontur.ru/common-v2/fonts/LabGrotesque/LabGrotesque-Italic.woff2) format("woff2"),url(https://s.kontur.ru/common-v2/fonts/LabGrotesque/LabGrotesque-Italic.woff) format("woff")
-}
-
-@font-face {
-    font-family: Lab Grotesque;
-    font-style: italic;
-    font-weight: 700;
-    src: url(https://s.kontur.ru/common-v2/fonts/LabGrotesque/LabGrotesque-BoldItalic.woff2) format("woff2"),url(https://s.kontur.ru/common-v2/fonts/LabGrotesque/LabGrotesque-BoldItalic.woff) format("woff")
-}
-
-@font-face {
-    font-family: Lab Grotesque;
-    font-style: italic;
-    font-weight: 900;
-    src: url(https://s.kontur.ru/common-v2/fonts/LabGrotesque/LabGrotesque-BlackItalic.woff2) format("woff2"),url(https://s.kontur.ru/common-v2/fonts/LabGrotesque/LabGrotesque-BlackItalic.woff) format("woff")
-}
-
-body {
-    -webkit-font-smoothing: antialiased;
-    font-family: Lab Grotesque,-apple-system,BlinkMacSystemFont,Arial,Liberation Sans,Nimbus Sans L,sans-serif;
-    font-size: 14px;
-    line-height: 1.5714
+    src: url('./fonts/roboto-v30-cyrillic_cyrillic-ext_latin-700.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
 
 html, body {
     height: 100%;
 }
 
-[hidden] {
-    display: none !important;
+:root {
+    --module: 8px;
+    --app-inner-x-offset: calc(var(--module) * 3);
+    --card-inner-offset: calc(var(--module) * 2);
+    --primary-text-color: #151515;
+    --body-bg: #f4f4f5;
+}
+
+@media screen and (min-width: 768px) {
+    :root {
+        --app-inner-x-offset: calc(var(--module) * 4);
+        --card-inner-offset: calc(var(--module) * 3);
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --body-bg: #18181b;
+        --primary-text-color: #cfcfcf;
+    }
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    font-family: Roboto,-apple-system,BlinkMacSystemFont,Arial,Liberation Sans,Nimbus Sans L,sans-serif;
+    font-size: 14px;
+    line-height: 1.5714;
+    background: var(--body-bg);
+    color: var(--primary-text-color);
 }

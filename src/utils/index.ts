@@ -1,5 +1,12 @@
 import { ALL_EVENTS_FILTER, COLORS, EMPTY_EVENT, MONTHS } from 'data';
-import { EventGroups, EventModel, EventsGroupByMonthNumber, EventType, EventTypeExtended } from 'models/eventModel';
+import {
+    EventGroups,
+    EventModel,
+    EventModelExtended,
+    EventsGroupByMonthNumber,
+    EventType,
+    EventTypeExtended,
+} from 'models/eventModel';
 
 export function getDateString(startDate: string | null, expiredDate: string): string {
     const sDate = startDate ? parseDate(startDate) : null;
@@ -29,19 +36,23 @@ function parseDate(dataString: string): { localeString: string; month: number; d
     };
 }
 
+function toggleIsShownProp(item: EventModelExtended, activeFilterName: EventType['name']): EventModelExtended {
+    const { isExpired, type } = item;
+    const allIsShown = activeFilterName === ALL_EVENTS_FILTER.name;
+    const itemsIsEmpty = type === '' && activeFilterName === EMPTY_EVENT.name;
+    const isShown = allIsShown || (!isExpired && type === activeFilterName) || itemsIsEmpty;
+
+    return {
+        ...item,
+        isShown,
+    };
+}
+
 export function setVisibilityForEvents(data: EventGroups, activeFilterName: EventType['name']): EventGroups {
     return data.map(({ month, items }) => {
         return {
             month,
-            items: items.map(item => {
-                return {
-                    ...item,
-                    isShown:
-                        activeFilterName === ALL_EVENTS_FILTER.name ||
-                        (!item.itemIsExpired && item.type === activeFilterName) ||
-                        (item.type === '' && activeFilterName === EMPTY_EVENT.name),
-                };
-            }),
+            items: items.map(item => toggleIsShownProp(item, activeFilterName)),
         };
     });
 }
@@ -75,11 +86,11 @@ export function buildEventsData(items: EventModel[], filters: EventTypeExtended[
         .map((key: any) => ({
             month: MONTHS[key],
             items: itemsGroupByIndex[key].map(item => {
-                const itemIsExpired = today > new Date(item.expiredDate);
+                const isExpired = today > new Date(item.expiredDate);
                 const color = getColorForEvent(filters, item.type);
                 const isShown = true;
 
-                return { ...item, itemIsExpired, color, isShown };
+                return { ...item, isExpired, color, isShown };
             }),
         }));
 }

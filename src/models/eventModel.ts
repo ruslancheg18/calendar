@@ -9,7 +9,7 @@ export type EventModel = {
 };
 
 export type EventModelExtended = EventModel & {
-    itemIsExpired: boolean;
+    isExpired: boolean;
     color: EventTypeExtended['color'];
     isShown: boolean;
 };

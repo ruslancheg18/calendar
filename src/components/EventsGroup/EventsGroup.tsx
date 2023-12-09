@@ -1,30 +1,28 @@
 import { FC } from 'react';
 
+// @ts-ignore
+import styles from './EventsGroup.module.css';
+
 import Card from 'components/Card';
-import { EventGroupByMonth, EventModelExtended } from 'models/eventModel';
+import { EventGroupByMonth } from 'models/eventModel';
 
-type Props = EventGroupByMonth & {
-    onClick: (item: EventModelExtended) => void;
-};
-
-const EventsGroup: FC<Props> = props => {
-    const { month, items, onClick } = props;
+const EventsGroup: FC<EventGroupByMonth> = props => {
+    const { month, items } = props;
     const allItemsHidden = items.every(item => !item.isShown);
 
     return (
-        <div hidden={allItemsHidden} className="pb-20">
-            <h2 className="text-4xl font-medium">{month}</h2>
-            <div className="pt-6 grid sm:grid-cols-3 md:grid-cols-4 gap-2 sm:gap-4">
+        <section className={styles.EventsGroup} hidden={allItemsHidden}>
+            <h2 className={styles.Title}>{month}</h2>
+            <div className={styles.Grid}>
                 {items.map((item, index) => {
-                    const props = {
-                        ...item,
-                        onClick: () => onClick(item),
-                    };
-
-                    return <Card key={`${month}_${index}_${item.type}`} {...props} />;
+                    return (
+                        <div key={`${month}_${index}_${item.type}`} className={styles.GridItem} hidden={!item.isShown}>
+                            <Card {...item} />
+                        </div>
+                    );
                 })}
             </div>
-        </div>
+        </section>
     );
 };
 

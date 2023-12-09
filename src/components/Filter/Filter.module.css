@@ -1,0 +1,28 @@
+.Filter {
+    margin-bottom: calc(var(--module)  * 10);
+}
+
+.Group {
+    border: 0;
+    padding: 0;
+}
+
+.Label {
+    display: block;
+    margin: 0 0 calc(var(--module) / 2);
+    font-weight: 700;
+}
+
+.Select {
+    box-shadow: 0 0 0 2px var(--primary-text-color);
+    border-radius: calc(var(--module) / 2);
+    padding: var(--module) calc(var(--module)  * 2) var(--module)  var(--module);
+    font-size: 18px;
+    border: 0;
+    background: var(--body-bg);
+    color: var(--primary-text-color);
+}
+
+.Select:focus-within {
+    box-shadow: 0 0 0 2px var(--body-bg), 0 0 0 4px 0 0 0 2px var(--primary-text-color);
+}

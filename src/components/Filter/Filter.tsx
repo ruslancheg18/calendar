@@ -1,35 +1,31 @@
 import { FC } from 'react';
 
+// @ts-ignore
+import styles from './Filter.module.css';
+
 import { EventTypeExtended } from 'models/eventModel';
 
 type Props = {
     filterData: Array<EventTypeExtended>;
-    onClick: (type: EventTypeExtended['id']) => void;
+    onSelect: (type: EventTypeExtended['id']) => void;
 };
 
-const Filter: FC<Props> = ({ filterData, onClick }) => {
+const Filter: FC<Props> = ({ filterData, onSelect }) => {
     return (
-        <div className="flex flex-wrap gap-2 pb-[80px]">
-            {filterData.map((item: EventTypeExtended) => {
-                return <Button key={item.id} {...item} onClick={() => onClick(item.name)} />;
-            })}
-        </div>
-    );
-};
-
-type ButtonProps = EventTypeExtended & { isActive: boolean; onClick: () => void };
-
-const Button: FC<ButtonProps> = ({ name, isActive, onClick }) => {
-    return (
-        <button
-            type="button"
-            onClick={onClick}
-            className={`border-solid border-2 border-black py-[4px] px-[20px] rounded-[20px] ${
-                isActive ? 'bg-black text-white' : ''
-            }`}
-        >
-            {name}
-        </button>
+        <form className={styles.Filter}>
+            <fieldset className={styles.Group}>
+                <label className={styles.Label}>Тип мероприятия</label>
+                <select className={styles.Select} onChange={event => onSelect(event.target.value)}>
+                    {filterData.map((item: EventTypeExtended) => {
+                        return (
+                            <option key={item.id} selected={item.isActive} value={item.name}>
+                                {item.name}
+                            </option>
+                        );
+                    })}
+                </select>
+            </fieldset>
+        </form>
     );
 };
 

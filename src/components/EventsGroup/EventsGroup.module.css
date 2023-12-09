@@ -1,0 +1,45 @@
+.EventsGroup {
+    padding-bottom: calc(var(--module) * 10);
+}
+
+.Title {
+    font-size: 36px;
+    line-height: normal;
+    font-weight: 500;
+    margin: 0 0 calc(var(--module) * 3);
+}
+
+.Grid {
+    display: flex;
+    gap: var(--module);
+    margin: 0 calc(var(--app-inner-x-offset) * -1);
+    padding: 0 var(--module);
+    overflow-x: scroll;
+}
+
+.GridItem {
+    flex: 1 0 calc(100vw - var(--card-inner-offset) * 2);
+    width: calc(100vw - var(--card-inner-offset) * 2);
+    max-width: 272px;
+}
+
+@media screen and (min-width: 768px) {
+    .Grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0 , 1fr));
+        margin: 0 calc(var(--card-inner-offset) * -1);
+        overflow-x: visible;
+        padding: 0;
+    }
+
+    .GridItem {
+        width: auto;
+        max-width: none;
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    .Grid {
+        grid-template-columns: repeat(4, minmax(0 , 1fr));
+    }
+}
