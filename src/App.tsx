@@ -1,5 +1,6 @@
 import './index.css';
-import { useCallback, useEffect, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
+import React, { useCallback, useEffect, useState } from 'react';
 
 import styles from 'App.module.css';
 import EventsGroup from 'components/EventsGroup';
@@ -71,6 +72,8 @@ function App() {
                     </>
                 </>
             )}
+
+            <Analytics />
         </div>
     );
 }
