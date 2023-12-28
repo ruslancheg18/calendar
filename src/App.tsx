@@ -13,6 +13,9 @@ import { useShownFinishedEvents } from 'utils/useShownFinishedEvents';
 const dataURL = `https://script.google.com/macros/s/${process.env.REACT_APP_EXCEL_APP_KEY}/exec`;
 
 function App() {
+    const date = new Date();
+    const urlParams = new URLSearchParams(window.location.search);
+    const year = urlParams.get('year') || date.getFullYear();
     const [data, setData] = useState<EventGroups>([]);
     const [filterData, setFilterData] = useState<Array<EventTypeExtended>>([]);
     const [activeEventType, setActiveEventType] = useState<EventTypeExtended['id']>('');
@@ -20,7 +23,7 @@ function App() {
 
     const getData = useCallback(async () => {
         try {
-            const response = await fetch(dataURL);
+            const response = await fetch(`${dataURL}?year=${year}`);
             const { items, filterData }: { items: EventModel[]; filterData: EventType[] } = await response.json();
             const filters = extendEventTypes(filterData);
             const data = buildEventsData(items, filters, ALL_EVENTS_FILTER.id, isShownFinishedEvents);
@@ -31,7 +34,7 @@ function App() {
         } catch (e) {
             console.log(e);
         }
-    }, [setData, setFilterData, isShownFinishedEvents]);
+    }, [setData, setFilterData, isShownFinishedEvents, year]);
 
     useEffect(() => {
         if (data.length === 0) {
@@ -53,7 +56,7 @@ function App() {
             <h1
                 className={styles.Title}
                 dangerouslySetInnerHTML={{
-                    __html: 'Календарь мероприятий <abbr>КИР</abbr> «Медвежий двор» на&nbsp;2023&nbsp;год',
+                    __html: `Календарь мероприятий <abbr>КИР</abbr> «Медвежий двор» на&nbsp;${year}&nbsp;год`,
                 }}
             />
             {data.length > 0 && filterData.length > 0 && (
