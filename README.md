@@ -1,31 +1,121 @@
-# Create React App
+# Календарь мероприятий КИР «Медвежий двор»
 
-This directory is a brief example of a [Create React App](https://github.com/facebook/create-react-app) site that can be deployed to Vercel with zero configuration.
+Веб-прибожение для просмотра календаря мероприятий клубного объединения / ролевого сообщества «Медвежий двор».
 
-## Deploy Your Own
+**Демо:** [calendar-weld-kappa.vercel.app](https://calendar-weld-kappa.vercel.app)
 
-Deploy your own Create React App project with Vercel.
+## Возможности
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/vercel/vercel/tree/main/examples/create-react-app&template=create-react-app)
+- Отображение мероприятий, сгруппированных по месяцам
+- Фильтрация по типу мероприятия
+- Возможность скрывать/показывать прошедшие события
+- Выбор года через URL-параметр (`?year=2025`)
+- Адаптивный интерфейс на русском языке
 
-_Live Example: https://create-react-template.vercel.app/_
+## Стек
 
-## Available Scripts
+- React 18 + TypeScript
+- Create React App
+- CSS Modules
+- Vercel (хостинг + аналитика)
+- Google Sheets + Apps Script (источник данных)
 
-In the project directory, you can run:
+## Быстрый старт
 
-### `npm start`
+### 1. Клонирование
 
-Runs the app in the development mode. Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```bash
+git clone https://github.com/ruslancheg18/calendar.git
+cd calendar
+```
 
-The page will reload when you make changes. You may also see any lint errors in the console.
+### 2. Установка зависимостей
 
-### `npm test`
+```bash
+npm install
+# или
+pnpm install
+```
 
-Launches the test runner in the interactive watch mode. See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 3. Переменные окружения
 
-### `npm run build`
+Создайте файл `.env.local`:
 
-Builds the app for production to the `build` folder.
+```env
+REACT_APP_EXCEL_APP_KEY=ваш_ключ_google_apps_script
+```
 
-It correctly bundles React in production mode and optimizes the build for the best performance. The build is minified and the filenames include the hashes.
+### 4. Запуск
+
+```bash
+npm start
+```
+
+Приложение откроется на [http://localhost:3000](http://localhost:3000).
+
+## Скрипты
+
+| Команда              | Описание                    |
+|----------------------|-----------------------------|
+| `npm start`          | Запуск dev-сервера          |
+| `npm run build`      | Сборка для production       |
+| `npm test`           | Запуск тестов               |
+| `npm run lint:fix`  | Исправление ошибок ESLint   |
+
+## Структура проекта
+
+```
+src/
+├── components/          # UI-компоненты
+│   ├── Card/            # Карточка события
+│   ├── EventsGroup/     # Группа событий месяца
+│   └── SettingsPanel/   # Панель фильтров
+├── data/                # Константы (месяцы, цвета, фильтры)
+├── models/              # TypeScript-типы
+├── utils/               # Утилиты и хуки
+├── App.tsx              # Главный компонент
+└── index.tsx            # Точка входа
+```
+
+## Источник данных
+
+Данные загружаются из Google Sheets через Google Apps Script:
+
+```
+GET https://script.google.com/macros/s/{KEY}/exec?year=2025
+```
+
+Пример ответа:
+
+```json
+{
+  "items": [
+    {
+      "startDate": "2025-03-10",
+      "expiredDate": "2025-03-12",
+      "title": "Название мероприятия",
+      "location": "Место проведения",
+      "responsiblePerson": "Ответственный",
+      "description": "",
+      "type": "id-типа"
+    }
+  ],
+  "filterData": [
+    { "id": "id-типа", "name": "Название типа" }
+  ]
+}
+```
+
+## Деплой
+
+Проект настроен для деплоя на Vercel.
+
+1. Подключите репозиторий к Vercel
+2. Добавьте переменные окружения:
+   - `REACT_APP_EXCEL_APP_KEY`
+   - `VERCEL_ANALYTICS_ID` (опционально)
+3. Деплой происходит автоматически при пуше в `main`
+
+## Лицензия
+
+Приватный проект.
