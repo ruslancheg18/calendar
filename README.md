@@ -1,6 +1,6 @@
 # Календарь мероприятий КИР «Медвежий двор»
 
-Веб-прибожение для просмотра календаря мероприятий клубного объединения / ролевого сообщества «Медвежий двор».
+Веб-приложение для просмотра календаря мероприятий клубного объединения / ролевого сообщества «Медвежий двор».
 
 **Демо:** [calendar-weld-kappa.vercel.app](https://calendar-weld-kappa.vercel.app)
 
@@ -14,8 +14,8 @@
 
 ## Стек
 
-- React 18 + TypeScript
-- Create React App
+- React 19 + TypeScript
+- Vite 8
 - CSS Modules
 - Vercel (хостинг + аналитика)
 - Google Sheets + Apps Script (источник данных)
@@ -42,25 +42,26 @@ pnpm install
 Создайте файл `.env.local`:
 
 ```env
-REACT_APP_EXCEL_APP_KEY=ваш_ключ_google_apps_script
+VITE_EXCEL_APP_KEY=ваш_ключ_google_apps_script
 ```
 
 ### 4. Запуск
 
 ```bash
-npm start
+npm run dev
 ```
 
 Приложение откроется на [http://localhost:3000](http://localhost:3000).
 
 ## Скрипты
 
-| Команда              | Описание                    |
-|----------------------|-----------------------------|
-| `npm start`          | Запуск dev-сервера          |
-| `npm run build`      | Сборка для production       |
-| `npm test`           | Запуск тестов               |
-| `npm run lint:fix`  | Исправление ошибок ESLint   |
+| Команда           | Описание              |
+|-------------------|-------------------------|
+| `npm run dev`     | Dev-server (Vite)       |
+| `npm start`       | Alias для `dev`          |
+| `npm run build`   | Production-сборка      |
+| `npm run preview` | Превью сборки         |
+| `npm run lint:fix`| ESLint --fix           |
 
 ## Структура проекта
 
@@ -85,36 +86,17 @@ src/
 GET https://script.google.com/macros/s/{KEY}/exec?year=2025
 ```
 
-Пример ответа:
-
-```json
-{
-  "items": [
-    {
-      "startDate": "2025-03-10",
-      "expiredDate": "2025-03-12",
-      "title": "Название мероприятия",
-      "location": "Место проведения",
-      "responsiblePerson": "Ответственный",
-      "description": "",
-      "type": "id-типа"
-    }
-  ],
-  "filterData": [
-    { "id": "id-типа", "name": "Название типа" }
-  ]
-}
-```
-
 ## Деплой
 
 Проект настроен для деплоя на Vercel.
 
 1. Подключите репозиторий к Vercel
-2. Добавьте переменные окружения:
-   - `REACT_APP_EXCEL_APP_KEY`
+2. Framework Preset: **Vite**
+3. Build Command: `npm run build`
+4. Output Directory: `dist`
+5. Добавьте переменные окружения:
+   - `VITE_EXCEL_APP_KEY` (или `EXCEL_APP_KEY`, если подставляется через `.env.production`)
    - `VERCEL_ANALYTICS_ID` (опционально)
-3. Деплой происходит автоматически при пуше в `main`
 
 ## Лицензия
 

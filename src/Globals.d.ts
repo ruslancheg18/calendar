@@ -1,2 +1,1 @@
-declare module '*.module.css';
-declare module '*.module.scss';
+// CSS module declarations live in vite-env.d.ts

@@ -2,7 +2,7 @@ import './index.css';
 import { Analytics } from '@vercel/analytics/react';
 import React, { useCallback, useEffect, useState } from 'react';
 
-import styles from 'App.module.css';
+import styles from './App.module.css';
 import EventsGroup from 'components/EventsGroup';
 import SettingsPanel from 'components/SettingsPanel';
 import { ALL_EVENTS_FILTER, EMPTY_EVENT } from 'data';
@@ -10,7 +10,7 @@ import { EventModel, EventType, EventTypeExtended, EventGroups } from 'models/ev
 import { buildEventsData, extendEventTypes, setVisibilityForEvents } from 'utils';
 import { useShownFinishedEvents } from 'utils/useShownFinishedEvents';
 
-const dataURL = `https://script.google.com/macros/s/${process.env.REACT_APP_EXCEL_APP_KEY}/exec`;
+const dataURL = `https://script.google.com/macros/s/${import.meta.env.VITE_EXCEL_APP_KEY}/exec`;
 
 function App() {
     const date = new Date();
