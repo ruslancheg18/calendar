@@ -1,49 +1,24 @@
 import './index.css';
 import { Analytics } from '@vercel/analytics/react';
-import React, { useCallback, useEffect, useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import styles from './App.module.css';
 import EventsGroup from 'components/EventsGroup';
 import SettingsPanel from 'components/SettingsPanel';
 import { ALL_EVENTS_FILTER, EMPTY_EVENT } from 'data';
-import { EventModel, EventType, EventTypeExtended, EventGroups } from 'models/eventModel';
-import { buildEventsData, extendEventTypes, setVisibilityForEvents } from 'utils';
+import { useEvents } from './hooks/useEvents';
+import { buildEventsData, extendEventTypes } from 'utils';
 import { getCalendarYear } from 'utils/dates';
 import { useShownFinishedEvents } from 'utils/useShownFinishedEvents';
 
-const dataURL = `https://script.google.com/macros/s/${import.meta.env.VITE_EXCEL_APP_KEY}/exec`;
-
 function App() {
     const year = getCalendarYear(window.location.search);
-    const [data, setData] = useState<EventGroups>([]);
-    const [filterData, setFilterData] = useState<Array<EventTypeExtended>>([]);
-    const [activeEventType, setActiveEventType] = useState<EventTypeExtended['id']>('');
+    const events = useEvents(year);
+    const [activeEventType, setActiveEventType] = useState(ALL_EVENTS_FILTER.id);
     const { isShownFinishedEvents, setIsShownFinishedEvents } = useShownFinishedEvents();
-
-    const getData = useCallback(async () => {
-        try {
-            const response = await fetch(`${dataURL}?year=${year}`);
-            const { items, filterData }: { items: EventModel[]; filterData: EventType[] } = await response.json();
-            const filters = extendEventTypes(filterData);
-            const data = buildEventsData(items, filters, ALL_EVENTS_FILTER.id, isShownFinishedEvents);
-
-            setData(data);
-            setFilterData([ALL_EVENTS_FILTER, ...filters, EMPTY_EVENT]);
-            setActiveEventType(ALL_EVENTS_FILTER.id);
-        } catch (error) {
-            console.error('Не удалось загрузить мероприятия за ' + year + ' год', error);
-        }
-    }, [setData, setFilterData, isShownFinishedEvents, year]);
-
-    useEffect(() => {
-        if (data.length === 0) {
-            void getData();
-        }
-    }, [data, getData]);
-
-    useEffect(() => {
-        setData(value => setVisibilityForEvents(value, activeEventType, isShownFinishedEvents));
-    }, [isShownFinishedEvents, activeEventType]);
+    const filters = useMemo(() => extendEventTypes(events?.filterData ?? []), [events]);
+    const filterData = [ALL_EVENTS_FILTER, ...filters, EMPTY_EVENT];
+    const data = buildEventsData(events?.items ?? [], filters, activeEventType, isShownFinishedEvents);
 
     if (data.length === 0) {
         return null;
