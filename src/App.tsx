@@ -8,14 +8,13 @@ import SettingsPanel from 'components/SettingsPanel';
 import { ALL_EVENTS_FILTER, EMPTY_EVENT } from 'data';
 import { EventModel, EventType, EventTypeExtended, EventGroups } from 'models/eventModel';
 import { buildEventsData, extendEventTypes, setVisibilityForEvents } from 'utils';
+import { getCalendarYear } from 'utils/dates';
 import { useShownFinishedEvents } from 'utils/useShownFinishedEvents';
 
 const dataURL = `https://script.google.com/macros/s/${import.meta.env.VITE_EXCEL_APP_KEY}/exec`;
 
 function App() {
-    const date = new Date();
-    const urlParams = new URLSearchParams(window.location.search);
-    const year = urlParams.get('year') || date.getFullYear();
+    const year = getCalendarYear(window.location.search);
     const [data, setData] = useState<EventGroups>([]);
     const [filterData, setFilterData] = useState<Array<EventTypeExtended>>([]);
     const [activeEventType, setActiveEventType] = useState<EventTypeExtended['id']>('');
@@ -52,12 +51,9 @@ function App() {
 
     return (
         <div className={styles.App}>
-            <h1
-                className={styles.Title}
-                dangerouslySetInnerHTML={{
-                    __html: `Календарь мероприятий <abbr>КИР</abbr> «Медвежий двор» на&nbsp;${year}&nbsp;год`,
-                }}
-            />
+            <h1 className={styles.Title}>
+                Календарь мероприятий <abbr>КИР</abbr> «Медвежий двор» на&nbsp;{year}&nbsp;год
+            </h1>
             {data.length > 0 && filterData.length > 0 && (
                 <>
                     <SettingsPanel

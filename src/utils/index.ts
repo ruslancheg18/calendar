@@ -1,3 +1,4 @@
+import { eventDate } from './dates';
 import { ALL_EVENTS_FILTER, COLORS, EMPTY_EVENT, MONTHS } from 'data';
 import {
     EventGroups,
@@ -7,34 +8,6 @@ import {
     EventType,
     EventTypeExtended,
 } from 'models/eventModel';
-
-export function getDateString(startDate: string | null, expiredDate: string): string {
-    const sDate = startDate ? parseDate(startDate) : null;
-    const eDate = parseDate(expiredDate);
-
-    if (!sDate) {
-        return eDate.localeString;
-    }
-
-    if (sDate.month !== eDate.month) {
-        return `${sDate.localeString} - ${eDate.localeString}`;
-    }
-
-    return `${sDate.day} - ${eDate.localeString}`;
-}
-
-function parseDate(dataString: string): { localeString: string; month: number; day: number } {
-    const date = new Date(dataString);
-
-    return {
-        day: date.getDate(),
-        month: date.getMonth(),
-        localeString: date.toLocaleDateString('ru-RU', {
-            month: 'long',
-            day: 'numeric',
-        }),
-    };
-}
 
 function getIsShown(
     type: EventModelExtended['type'],
@@ -86,11 +59,11 @@ export function buildEventsData(
     isShownFinishedEvents: boolean,
 ): EventGroups {
     const today = new Date();
-    today.setHours(0, 0, 0);
+    today.setHours(0, 0, 0, 0);
 
     const itemsGroupByIndex = items.reduce(
         (acc: EventsGroupByMonthNumber, obj: EventModel): EventsGroupByMonthNumber => {
-            const key = new Date(obj.expiredDate).getMonth();
+            const key = eventDate(obj.expiredDate).getMonth();
             const group = acc[key] ?? [];
 
             return { ...acc, [key]: [...group, obj] };
@@ -101,7 +74,7 @@ export function buildEventsData(
     return Object.keys(itemsGroupByIndex).map((key: any) => ({
         month: MONTHS[key],
         items: itemsGroupByIndex[key].map(item => {
-            const isExpired = today > new Date(item.expiredDate);
+            const isExpired = today > eventDate(item.expiredDate);
             const color = getColorForEvent(filters, item.type);
             const isShown = getIsShown(item.type, isExpired, activeFilterId, isShownFinishedEvents);
 
