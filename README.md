@@ -32,9 +32,7 @@ cd calendar
 ### 2. Установка зависимостей
 
 ```bash
-npm install
-# или
-pnpm install
+npm ci
 ```
 
 ### 3. Переменные окружения
