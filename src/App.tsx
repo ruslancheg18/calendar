@@ -29,12 +29,14 @@ function App() {
                     <p className={styles.Notice}>
                         {offline ? 'Ты оффлайн.' : 'Не удалось обновить расписание.'}{' '}
                         {events ? 'Показана сохранённая копия' : 'Сохранённой копии на этот год нет'}{' '}
-                        <span className={styles.Action}>
-                            —{' '}
-                            <button className={styles.Retry} type="button" onClick={retry}>
-                                повторить
-                            </button>
-                        </span>
+                        {!offline && (
+                            <span className={styles.Action}>
+                                —{' '}
+                                <button className={styles.Retry} type="button" onClick={retry}>
+                                    повторить
+                                </button>
+                            </span>
+                        )}
                     </p>
                 )}
                 {saved === false && <p>Не удалось сохранить события для просмотра без сети.</p>}
