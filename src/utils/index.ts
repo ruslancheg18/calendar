@@ -1,10 +1,9 @@
 import { eventDate } from './dates';
 import { ALL_EVENTS_FILTER, COLORS, EMPTY_EVENT, MONTHS } from 'data';
-import {
+import type {
     EventGroups,
     EventModel,
     EventModelExtended,
-    EventsGroupByMonthNumber,
     EventType,
     EventTypeExtended,
 } from 'models/eventModel';
@@ -42,49 +41,33 @@ export function setVisibilityForEvents(
     });
 }
 
-export function extendEventTypes(data: EventType[]) {
-    return data.map(
-        (item: EventType, index: number): EventTypeExtended => ({
-            ...item,
-            isActive: false,
-            color: COLORS[index],
-        }),
-    );
+export function extendEventTypes(types: EventType[]): EventTypeExtended[] {
+    return types.map((type, index) => ({ ...type, color: COLORS[index] ?? EMPTY_EVENT.color }));
 }
 
 export function buildEventsData(
     items: EventModel[],
     filters: EventTypeExtended[],
-    activeFilterId: EventType['id'],
-    isShownFinishedEvents: boolean,
+    activeFilterId: string,
+    showFinished: boolean,
 ): EventGroups {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
+    const colors = new Map(filters.map(filter => [filter.id, filter.color]));
+    const months: EventGroups = MONTHS.map(month => ({ month, items: [] }));
 
-    const itemsGroupByIndex = items.reduce(
-        (acc: EventsGroupByMonthNumber, obj: EventModel): EventsGroupByMonthNumber => {
-            const key = eventDate(obj.expiredDate).getMonth();
-            const group = acc[key] ?? [];
+    for (const item of items) {
+        const end = eventDate(item.expiredDate);
+        if (Number.isNaN(end.getTime())) continue;
 
-            return { ...acc, [key]: [...group, obj] };
-        },
-        {} as EventsGroupByMonthNumber,
-    );
+        const isExpired = end < today;
+        months[end.getMonth()].items.push({
+            ...item,
+            isExpired,
+            color: colors.get(item.type) ?? EMPTY_EVENT.color,
+            isShown: getIsShown(item.type, isExpired, activeFilterId, showFinished),
+        });
+    }
 
-    return Object.keys(itemsGroupByIndex).map((key: any) => ({
-        month: MONTHS[key],
-        items: itemsGroupByIndex[key].map(item => {
-            const isExpired = today > eventDate(item.expiredDate);
-            const color = getColorForEvent(filters, item.type);
-            const isShown = getIsShown(item.type, isExpired, activeFilterId, isShownFinishedEvents);
-
-            return { ...item, isExpired, color, isShown };
-        }),
-    }));
-}
-
-export function getColorForEvent(filters: EventTypeExtended[], eventType: EventModel['type']) {
-    const filterItem = filters.find((element: EventTypeExtended) => element.id === eventType);
-
-    return filterItem?.color || EMPTY_EVENT.color;
+    return months.filter(group => group.items.length > 0);
 }
