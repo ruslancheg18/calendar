@@ -31,7 +31,7 @@
 ```
 src/
 ├── App.tsx                 # Корневой компонент
-├── api/events.ts           # Клиент /api/events
+├── api/events.ts           # Клиент Google Apps Script
 ├── hooks/useEvents.ts      # Загрузка, проверка версии и офлайн-режим
 ├── hooks/useEventFilters.ts # Фильтрация событий
 ├── storage/schedule.ts     # Кэш расписания в IndexedDB
@@ -51,13 +51,13 @@ src/
 
 ## Источник данных
 
-Клиент запрашивает `/api/events`. Обработчик в корневом `api/events.ts` получает данные из Google Apps Script и вычисляет хэш версии. Локально его подключает `vite.config.ts`.
+Клиент обращается к веб-приложению apps-script/Code.gs напрямую. Скрипт готовит расписание, кэширует его и вычисляет SHA-256. Настройка описана в apps-script/README.md.
 
 ## Переменные окружения
 
 | Переменная                 | Описание                |
 |----------------------------|-------------------------|
-| `VITE_EXCEL_APP_KEY` или `EXCEL_APP_KEY` | Ключ Google Apps Script |
+| `VITE_EXCEL_APP_KEY` | Публичный ID развёртывания Apps Script |
 | `VITE_VERCEL_ANALYTICS_ID` | ID аналитики Vercel   |
 
 ## Команды
