@@ -2,9 +2,7 @@ import { useState } from 'react';
 
 export function useShownFinishedEvents() {
     const KEY = 'isShownFinishedEvents';
-    const localStorageValue = localStorage.getItem(KEY) || 'false';
-    const defaultValue = JSON.parse(localStorageValue);
-    const [state, setState] = useState<boolean>(defaultValue);
+    const [state, setState] = useState(() => localStorage.getItem(KEY) === 'true');
 
     function onChange(newValue: boolean) {
         setState(newValue);

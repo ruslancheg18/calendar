@@ -32,5 +32,5 @@ export const COLORS = [
     '#fecdd3',
 ];
 
-export const ALL_EVENTS_FILTER = { name: 'Все события', isActive: true, id: 'all', color: '' };
-export const EMPTY_EVENT = { name: 'Не запланировано', isActive: false, id: 'empty', color: '#e2e8f0' };
+export const ALL_EVENTS_FILTER = { name: 'Все события', id: 'all', color: '' };
+export const EMPTY_EVENT = { name: 'Не запланировано', id: 'empty', color: '#e2e8f0' };

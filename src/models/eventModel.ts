@@ -1,5 +1,5 @@
 export type EventModel = {
-    startDate: string;
+    startDate: string | null;
     expiredDate: string;
     title: string;
     location: string;
@@ -11,10 +11,8 @@ export type EventModel = {
 export type EventModelExtended = EventModel & {
     isExpired: boolean;
     color: EventTypeExtended['color'];
-    isShown: boolean;
 };
 
-export type EventsGroupByMonthNumber = Record<number, Array<EventModel>>;
 export type EventGroupByMonth = { month: string; items: Array<EventModelExtended> };
 export type EventGroups = Array<EventGroupByMonth>;
 
@@ -23,4 +21,6 @@ export type EventType = {
     name: string;
 };
 
-export type EventTypeExtended = EventType & { color: string; isActive: boolean };
+export type EventTypeExtended = EventType & { color: string };
+
+export type EventsResponse = { items: EventModel[]; filterData: EventType[] };
