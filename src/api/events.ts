@@ -7,9 +7,12 @@ export async function fetchEvents(year: number, signal: AbortSignal): Promise<Ev
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
     const data: EventsResponse = await response.json();
-    if (!Array.isArray(data?.items) || !Array.isArray(data.filterData) ||
+    if (
+        !Array.isArray(data?.items) ||
+        !Array.isArray(data.filterData) ||
         !data.items.every(item => typeof item?.expiredDate === 'string') ||
-        !data.filterData.every(type => type && type.id != null && type.name != null)) {
+        !data.filterData.every(type => type && type.id != null && type.name != null)
+    ) {
         throw new Error('Некорректный ответ календаря');
     }
     return data;

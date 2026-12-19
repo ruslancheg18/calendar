@@ -7,15 +7,14 @@ import { EventGroupByMonth } from 'models/eventModel';
 
 const EventsGroup: FC<EventGroupByMonth> = props => {
     const { month, items } = props;
-    const allItemsHidden = items.every(item => !item.isShown);
 
     return (
-        <section className={styles.EventsGroup} hidden={allItemsHidden}>
+        <section className={styles.EventsGroup}>
             <h2 className={styles.Title}>{month}</h2>
             <div className={styles.Grid}>
                 {items.map((item, index) => {
                     return (
-                        <div key={`${month}_${index}_${item.type}`} className={styles.GridItem} hidden={!item.isShown}>
+                        <div key={`${month}_${index}_${item.type}`} className={styles.GridItem}>
                             <Card {...item} />
                         </div>
                     );

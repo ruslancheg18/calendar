@@ -11,7 +11,6 @@ export type EventModel = {
 export type EventModelExtended = EventModel & {
     isExpired: boolean;
     color: EventTypeExtended['color'];
-    isShown: boolean;
 };
 
 export type EventGroupByMonth = { month: string; items: Array<EventModelExtended> };
