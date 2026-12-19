@@ -8,7 +8,6 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.ico', 'logo-50.png', 'logo-100.png'],
       manifest: {
         name: 'Календарь мероприятий КИР «Медвежий двор»',
         short_name: 'Календарь МД',
@@ -20,22 +19,10 @@ export default defineConfig({
         lang: 'ru',
         start_url: '/',
         icons: [
-          {
-            src: 'logo-100.png',
-            sizes: '100x100',
-            type: 'image/png',
-          },
-          {
-            src: 'logo-100.png',
-            sizes: '100x100',
-            type: 'image/png',
-            purpose: 'any maskable',
-          },
-          {
-            src: 'favicon.ico',
-            sizes: '64x64 32x32 24x24 16x16',
-            type: 'image/x-icon',
-          },
+          { src: '/pwa-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: '/pwa-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: '/pwa-maskable-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+          { src: '/pwa-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
       workbox: {
