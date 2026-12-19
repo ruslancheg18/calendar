@@ -31,8 +31,8 @@ function App() {
             setData(data);
             setFilterData([ALL_EVENTS_FILTER, ...filters, EMPTY_EVENT]);
             setActiveEventType(ALL_EVENTS_FILTER.id);
-        } catch (e) {
-            console.log(e);
+        } catch (error) {
+            console.error('Не удалось загрузить мероприятия за ' + year + ' год', error);
         }
     }, [setData, setFilterData, isShownFinishedEvents, year]);
 
@@ -43,7 +43,6 @@ function App() {
     }, [data, getData]);
 
     useEffect(() => {
-        console.log(isShownFinishedEvents);
         setData(value => setVisibilityForEvents(value, activeEventType, isShownFinishedEvents));
     }, [isShownFinishedEvents, activeEventType]);
 
