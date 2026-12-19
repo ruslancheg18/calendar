@@ -25,3 +25,14 @@
         line-height: 1;
     }
 }
+
+.OfflineReady {
+    display: none;
+}
+
+@media (display-mode: standalone) {
+    .OfflineReady {
+        display: block;
+        font-size: 14px;
+    }
+}

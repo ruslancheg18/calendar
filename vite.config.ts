@@ -1,11 +1,19 @@
 import path from 'node:path';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv, type PreviewServer, type ViteDevServer } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+
+import { createEventsHandler } from './api/events.ts';
+
+function serveEvents(server: ViteDevServer | PreviewServer) {
+  const env = loadEnv(server.config.mode, server.config.envDir, ['VITE_EXCEL_APP_KEY', 'EXCEL_APP_KEY']);
+  server.middlewares.use('/api/events', createEventsHandler(env.VITE_EXCEL_APP_KEY || env.EXCEL_APP_KEY));
+}
 
 export default defineConfig({
   plugins: [
     react(),
+    { name: 'events-api', configureServer: serveEvents, configurePreviewServer: serveEvents },
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
@@ -26,24 +34,8 @@ export default defineConfig({
         ],
       },
       workbox: {
+        navigateFallbackDenylist: [/^\/api\//],
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
-        runtimeCaching: [
-          {
-            urlPattern: /^https:\/\/script\.google\.com\/macros\/s\/.*/i,
-            handler: 'NetworkFirst',
-            options: {
-              cacheName: 'calendar-api',
-              expiration: {
-                maxEntries: 16,
-                maxAgeSeconds: 60 * 60 * 24,
-              },
-              networkTimeoutSeconds: 8,
-              cacheableResponse: {
-                statuses: [0, 200],
-              },
-            },
-          },
-        ],
       },
       devOptions: {
         enabled: false,
@@ -52,10 +44,10 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      components: path.resolve(__dirname, 'src/components'),
-      data: path.resolve(__dirname, 'src/data'),
-      models: path.resolve(__dirname, 'src/models'),
-      utils: path.resolve(__dirname, 'src/utils'),
+      components: path.resolve(import.meta.dirname, 'src/components'),
+      data: path.resolve(import.meta.dirname, 'src/data'),
+      models: path.resolve(import.meta.dirname, 'src/models'),
+      utils: path.resolve(import.meta.dirname, 'src/utils'),
     },
   },
   server: {

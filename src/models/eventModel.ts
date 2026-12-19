@@ -24,3 +24,5 @@ export type EventType = {
 export type EventTypeExtended = EventType & { color: string };
 
 export type EventsResponse = { items: EventModel[]; filterData: EventType[] };
+
+export type Schedule = EventsResponse & { version: string };

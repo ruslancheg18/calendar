@@ -19,9 +19,7 @@ export function extendEventTypes(types: EventType[]): EventTypeExtended[] {
     return types.map((type, index) => ({ ...type, color: COLORS[index] ?? EMPTY_EVENT.color }));
 }
 
-export function buildEventsData(items: EventModel[], filters: EventTypeExtended[]): EventGroups {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
+export function buildEventsData(items: EventModel[], filters: EventTypeExtended[], today: number): EventGroups {
     const colors = new Map(filters.map(filter => [filter.id, filter.color]));
     const months: EventGroups = MONTHS.map(month => ({ month, items: [] }));
 
@@ -29,7 +27,7 @@ export function buildEventsData(items: EventModel[], filters: EventTypeExtended[
         const end = eventDate(item.expiredDate);
         if (Number.isNaN(end.getTime())) continue;
 
-        const isExpired = end < today;
+        const isExpired = end.getTime() < today;
         months[end.getMonth()].items.push({
             ...item,
             isExpired,
