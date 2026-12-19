@@ -1,5 +1,4 @@
 import 'normalize.css';
-import { useEffect, useState } from 'react';
 import './index.css';
 import { Analytics } from '@vercel/analytics/react';
 
@@ -15,33 +14,27 @@ function App() {
     const year = getCalendarYear(window.location.search);
     const { events, status, saved, retry } = useEvents(year);
     const { groups, settings } = useEventFilters(events);
-    const [ready, setReady] = useState(false);
 
-    useEffect(() => {
-        const workers = navigator.serviceWorker;
-        if (!workers) return;
-        const update = () => setReady(!!workers.controller);
-        update();
-        workers.addEventListener('controllerchange', update);
-        return () => workers.removeEventListener('controllerchange', update);
-    }, []);
+    const offline = status === 'offline';
+    const showNotice = offline || status === 'error';
 
     return (
         <div className={styles.App}>
             <h1 className={styles.Title}>
                 Календарь мероприятий <abbr>КИР</abbr> «Медвежий двор» на&nbsp;{year}&nbsp;год
             </h1>
-            <ScheduleToast status={status} />
+            {status !== 'reading' && !showNotice && <ScheduleToast status={status} />}
             <div aria-live="polite">
-                {saved && ready && <p className={styles.OfflineReady}>Календарь доступен без интернета</p>}
-                {status === 'error' && (
-                    <p>
-                        {events
-                            ? 'Показана сохранённая версия. Данные могут устареть.'
-                            : 'Не удалось загрузить календарь. Подключитесь к интернету, чтобы сохранить события на устройстве.'}{' '}
-                        <button type="button" onClick={retry}>
-                            Повторить
-                        </button>
+                {showNotice && (
+                    <p className={styles.Notice}>
+                        {offline ? 'Ты оффлайн.' : 'Не удалось обновить расписание.'}{' '}
+                        {events ? 'Показана сохранённая копия' : 'Сохранённой копии на этот год нет'}{' '}
+                        <span className={styles.Action}>
+                            —{' '}
+                            <button className={styles.Retry} type="button" onClick={retry}>
+                                повторить
+                            </button>
+                        </span>
                     </p>
                 )}
                 {saved === false && <p>Не удалось сохранить события для просмотра без сети.</p>}

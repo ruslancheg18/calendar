@@ -8,12 +8,12 @@ const messages = {
     changed: 'Расписание обновлено',
 };
 
-export function ScheduleToast({ status }: { status: keyof typeof messages | 'error' }) {
+export function ScheduleToast({ status }: { status: keyof typeof messages }) {
     const [visible, setVisible] = useState(true);
 
     useEffect(() => {
         setVisible(true);
-        if (status === 'checking' || status === 'error') return;
+        if (status === 'checking') return;
 
         const timer = window.setTimeout(() => setVisible(false), 3500);
         return () => window.clearTimeout(timer);
@@ -21,7 +21,7 @@ export function ScheduleToast({ status }: { status: keyof typeof messages | 'err
 
     return (
         <div role="status" aria-atomic="true" className={styles.Region}>
-            {visible && status !== 'error' && (
+            {visible && (
                 <div className={styles.Toast}>
                     {status === 'checking' ? (
                         <span aria-hidden="true" className={styles.Spinner} />

@@ -26,13 +26,42 @@
     }
 }
 
-.OfflineReady {
-    display: none;
+.Notice {
+    margin: 0 0 calc(var(--module) * 2);
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--primary-text-color);
+    line-height: 1.5;
 }
 
-@media (display-mode: standalone) {
-    .OfflineReady {
-        display: block;
-        font-size: 14px;
+@media (prefers-color-scheme: dark) {
+    .Notice {
+        background: #2c2c30;
     }
+}
+
+.Action {
+    white-space: nowrap;
+}
+
+.Retry {
+    border: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.Retry:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+.Retry:active {
+    opacity: 0.65;
 }

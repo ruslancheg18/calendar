@@ -4,11 +4,11 @@ import { fetchEvents, isSchedule } from '../api/events';
 import { readSchedule, saveSchedule } from '../storage/schedule';
 import type { Schedule } from 'models/eventModel';
 
-type Status = 'checking' | 'current' | 'changed' | 'error';
+type Status = 'reading' | 'offline' | 'checking' | 'current' | 'changed' | 'error';
 
 export function useEvents(year: number) {
     const [events, setEvents] = useState<Schedule | null>(null);
-    const [status, setStatus] = useState<Status>('checking');
+    const [status, setStatus] = useState<Status>('reading');
     const [saved, setSaved] = useState<boolean | null>(null);
     const retry = useRef<() => void>(() => {});
 
@@ -18,23 +18,31 @@ export function useEvents(year: number) {
         let active: AbortController | undefined;
         let disposed = false;
 
+        let initialized = false;
+
+        async function load() {
+            const cached = await readSchedule(year).catch(() => undefined);
+            if (disposed) return;
+            if (isSchedule(cached)) {
+                schedule = cached;
+                storedVersion = cached.version;
+                setEvents(cached);
+                setSaved(true);
+            }
+            initialized = true;
+            void check();
+        }
+
         async function check() {
-            if (document.hidden || active || disposed) return;
+            if (!initialized || document.hidden || active || disposed) return;
+            if (!navigator.onLine) {
+                setStatus('offline');
+                return;
+            }
+
             const controller = new AbortController();
             active = controller;
             setStatus('checking');
-
-            if (!schedule) {
-                const cached = await readSchedule(year).catch(() => undefined);
-                if (active !== controller) return;
-                if (isSchedule(cached)) {
-                    schedule = cached;
-                    storedVersion = cached.version;
-                    setEvents(cached);
-                    setSaved(true);
-                }
-            }
-
             const timer = window.setTimeout(() => controller.abort(), 15000);
             try {
                 const next = await fetchEvents(year, schedule?.version, controller.signal);
@@ -57,7 +65,7 @@ export function useEvents(year: number) {
                     setSaved(success);
                 }
             } catch {
-                if (active === controller) setStatus('error');
+                if (active === controller) setStatus(navigator.onLine ? 'error' : 'offline');
             } finally {
                 window.clearTimeout(timer);
                 if (active === controller) active = undefined;
@@ -69,6 +77,12 @@ export function useEvents(year: number) {
             active = undefined;
         }
 
+        function onOffline() {
+            if (!initialized) return;
+            cancel();
+            setStatus('offline');
+        }
+
         function onVisibilityChange() {
             if (document.hidden) cancel();
             else void check();
@@ -78,19 +92,22 @@ export function useEvents(year: number) {
             if (event.persisted) void check();
         }
 
+        setStatus('reading');
         setEvents(null);
         setSaved(null);
         retry.current = check;
-        void check();
+        void load();
         document.addEventListener('visibilitychange', onVisibilityChange);
         window.addEventListener('pageshow', onPageShow);
         window.addEventListener('online', check);
+        window.addEventListener('offline', onOffline);
         return () => {
             disposed = true;
             cancel();
             document.removeEventListener('visibilitychange', onVisibilityChange);
             window.removeEventListener('pageshow', onPageShow);
             window.removeEventListener('online', check);
+            window.removeEventListener('offline', onOffline);
         };
     }, [year]);
 
